@@ -106,4 +106,10 @@ public function findByUsername($username) {
     public function insert($data) {
         return $this->db->table('students')->insert($data);
     }
+
+    public function findAll() {
+        $sql = "SELECT * FROM students";
+        $stmt = $this->db->raw($sql);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 }

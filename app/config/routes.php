@@ -54,3 +54,4 @@ $router->match('students/search', 'StudentsController::search', array('GET', 'PO
 $router->match('/login', 'StudentsController::login', array('GET', 'POST'));
 $router->get('/logout', 'StudentsController::logout');
 $router->match('/register', 'StudentsController::register', ['GET', 'POST']);
+$router->get('user_panel', 'StudentsController::user_panel', ['GET', 'POST']);

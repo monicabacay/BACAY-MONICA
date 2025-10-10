@@ -245,21 +245,33 @@ public function login() {
         $username = trim($_POST['username']);
         $password = trim($_POST['password']);
 
-        // Get user from DB
+        // 🔹 Hardcoded Admin Login
+        if ($username === 'admin' && $password === 'admin123') {
+            $_SESSION['user_id'] = 1;
+            $_SESSION['username'] = 'admin';
+            redirect('get_all'); // Admin dashboard
+            return;
+        }
+
+        // 🔹 Database-based User Login
         $user = $this->StudentsModel->findByUsername($username);
 
         if ($user && password_verify($password, $user['password'])) {
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['username'] = $user['username'];
-            redirect('get_all'); // go to students page
-        } else {
-            $this->call->view('login', ['error' => 'Invalid username or password']);
+            redirect('user_panel'); // User dashboard
             return;
         }
+
+        // ❌ Invalid credentials
+        $this->call->view('login', ['error' => 'Invalid username or password']);
+        return;
     }
 
+    // 👇 Show login form
     $this->call->view('login');
 }
+
 
 public function logout() {
     redirect('login');
@@ -296,5 +308,28 @@ public function register() {
 
     $this->call->view('register');
 }
+
+public function user_panel()
+{
+    // Ensure only logged-in users can access
+    if (!isset($_SESSION['user_id'])) {
+        header("Location: " . site_url('login'));
+        exit;
+    }
+
+    // Load model
+    $studentsModel = new StudentsModel();
+
+    // Fetch paginated list of students (like in your get_all)
+    $data['students'] = $studentsModel->findAll();
+
+    // Optional pagination links
+    $data['pagination_links'] = "";
+
+    // Pass to view
+   $this->call->view('user_panel', $data);
+
+}
+
 
 }
