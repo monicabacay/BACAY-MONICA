@@ -322,7 +322,7 @@ if (!isset($_SESSION['user_id']) && !isset($_SESSION['admin_logged_in'])) {
       <td><?=$students['id']; ?> <?= $catIcons[$i % count($catIcons)] ?></td>
       <td><?=$students['first_name']; ?></td>
       <td><?=$students['last_name']; ?></td>
-      <td><?=$students['emails']; ?></td>
+      <td><?=$students['email']; ?></td>
       <td class="actions">
         <a href="<?= site_url('/update/'.$students['id']); ?>" class="btn update">✏️ Update</a>
         <a href="<?= site_url('/delete/'.$students['id']); ?>" 
