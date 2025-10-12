@@ -1,9 +1,10 @@
 <?php
 // 🔒 Protect page: only logged in users can access
-if (!isset($_SESSION['user_id'])) {
-    header("Location: " . site_url('login'));
+if (!isset($_SESSION['user_id']) && !isset($_SESSION['admin_logged_in'])) {
+    header("Location: " . site_url('user_login'));
     exit;
 }
+
 ?>
 
 <!DOCTYPE html>
@@ -275,7 +276,7 @@ if (!isset($_SESSION['user_id'])) {
   <div class="cat" style="left:85%; animation-duration: 14s;">😻</div>
 
     <div class="header-bar">
-    <div class="welcome">🐱 Welcome, <?= htmlspecialchars($_SESSION['username']); ?>!</div>
+    <div class="welcome">🐱 Welcome, Admin!</div>
     <div><a href="<?= site_url('logout'); ?>">🚪 Logout</a></div>
   </div>
 

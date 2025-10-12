@@ -6,6 +6,9 @@ defined('PREVENT_DIRECT_ACCESS') OR exit ('No direct script access allowed');
  * 
  * Automatically generated via CLI.
  */
+
+
+
 class StudentsModel extends Model {
     protected $table = 'students';
     protected $primary_key = 'id';
@@ -112,4 +115,14 @@ public function findByUsername($username) {
         $stmt = $this->db->raw($sql);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    public function get_student_by_credentials($student_id, $email)
+{
+    $sql = "SELECT * FROM students WHERE id = ? AND emails = ?";
+    $stmt = $this->db->raw($sql, [$student_id, $email]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    return $row ?: null; // Return null if no match
+}
+
 }

@@ -17,6 +17,11 @@ class StudentsController extends Controller {
 
   public function get_all($page = 1)
 {
+    if (session_status() === PHP_SESSION_NONE) session_start();
+    if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
+        redirect('/admin');
+        exit;
+    }
     try {
         $per_page = isset($_GET['per_page']) ? (int)$_GET['per_page'] : 10;
         $allowed_per_page = [10, 25, 50, 100];
@@ -239,7 +244,7 @@ public function search()
 }
 
 
-public function login() {
+/*public function login() {
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $username = trim($_POST['username']);
@@ -270,12 +275,20 @@ public function login() {
 
     // 👇 Show login form
     $this->call->view('login');
+} */
+
+
+public function logout()
+{
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    session_destroy();
+    header("Location: " . site_url('user_login'));
+    exit;
 }
 
 
-public function logout() {
-    redirect('login');
-}
 
 public function register() {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -320,15 +333,75 @@ public function user_panel()
     // Load model
     $studentsModel = new StudentsModel();
 
-    // Fetch paginated list of students (like in your get_all)
-    $data['students'] = $studentsModel->findAll();
+    // ✅ Fetch the logged-in user's record
+    $user_id = $_SESSION['user_id'];
+    $student = $studentsModel->find($user_id); // fetch single record
 
-    // Optional pagination links
-    $data['pagination_links'] = "";
+    // ✅ Pass it to the view
+    $data['user'] = $student;
 
-    // Pass to view
-   $this->call->view('user_panel', $data);
+    // ✅ Load view
+    $this->call->view('user_panel', $data);
+}
 
+public function admin_login()
+{
+     if (session_status() === PHP_SESSION_NONE) session_start();
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        $username = trim($_POST['username']);
+        $password = trim($_POST['password']);
+
+        if ($username === 'admin' && $password === 'admin123') {
+            if (session_status() === PHP_SESSION_NONE) session_start();
+
+            // Set same session keys as get_all.php expects
+            $_SESSION['user_id'] = 1; // admin ID (any value)
+            $_SESSION['username'] = 'admin';
+            $_SESSION['admin_logged_in'] = true;
+
+            redirect('/get_all'); // absolute path recommended
+            return;
+        }
+
+        $this->call->view('login', ['admin_error' => '❌ Invalid admin username or password']);
+        return;
+    }
+
+    $this->call->view('login');
+}
+
+
+
+public function user_login()
+{
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+        $student_id = trim($_POST['student_id'] ?? '');
+        $email      = trim($_POST['email'] ?? '');
+
+        if (empty($student_id) || empty($email)) {
+            $this->call->view('login', ['user_error' => '❌ Student ID and Email are required.']);
+            return;
+        }
+
+        $this->call->model('StudentsModel');
+        $student = $this->StudentsModel->get_student_by_credentials($student_id, $email);
+
+        if ($student) {
+            $_SESSION['user_id'] = $student['id'];
+            $_SESSION['username'] = $student['first_name'];
+            $_SESSION['user_logged_in'] = true;
+
+            redirect('user_panel'); // ✅ correct redirect
+            return;
+        } else {
+            $this->call->view('login', ['user_error' => '❌ Invalid Student ID or Email.']);
+            return;
+        }
+    }
+
+    $this->call->view('login');
 }
 
 
