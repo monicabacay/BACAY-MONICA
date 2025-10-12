@@ -1,182 +1,193 @@
+<?php
+// 🔒 Protect page: only for non-logged-in users
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>🐾 Login Portal 🩷</title>
-  <style>
-    body {
-      font-family: 'Comic Sans MS', cursive;
-      background-color: #fff8f0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      overflow: hidden;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Portal 🐾</title>
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #2d2d2d, #4b4b4b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    overflow: hidden;
+}
 
-    /* Floating cats */
-    .cat {
-      position: absolute;
-      font-size: 40px;
-      opacity: 0.8;
-      animation: floatUp 12s linear infinite;
-      pointer-events: none;
-    }
-    @keyframes floatUp {
-      from { transform: translateY(100vh) rotate(0deg); opacity: 0.7; }
-      to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
-    }
+/* Background glows */
+body::before, body::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.55;
+    z-index: 0;
+}
+body::before { width: 500px; height: 500px; background: #800020; top: -60px; left: -120px; }
+body::after { width: 450px; height: 450px; background: #4b1c2f; bottom: -80px; right: -100px; }
 
-    .login-box {
-      background: #fff0f5;
-      border-radius: 25px;
-      padding: 35px;
-      width: 340px;
-      text-align: center;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
-      position: relative;
-      z-index: 10;
-      animation: fadeIn 1s ease;
-    }
+.form-wrapper {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    padding: 40px 35px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+}
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.9); }
-      to { opacity: 1; transform: scale(1); }
-    }
+form {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 1;
+    transform: scale(1);
+    transition: all 0.5s ease;
+}
 
-    h2 {
-      color: #ff69b4;
-      margin-bottom: 20px;
-      text-shadow: 1px 1px #ffe4e1;
-    }
+form.hidden {
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+}
 
-    input {
-      width: 90%;
-      padding: 12px;
-      margin: 8px 0;
-      border: 2px solid #ffb6c1;
-      border-radius: 25px;
-      outline: none;
-      transition: 0.3s;
-      font-size: 15px;
-    }
+form.active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: all;
+    position: relative;
+}
 
-    input:focus {
-      border-color: #ff69b4;
-      box-shadow: 0 0 10px rgba(255,105,180,0.4);
-    }
+h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #800020;
+    margin-bottom: 25px;
+    text-align: center;
+}
 
-    button {
-      width: 100%;
-      padding: 12px;
-      background: #ffb6c1;
-      color: white;
-      border: none;
-      border-radius: 30px;
-      cursor: pointer;
-      font-size: 16px;
-      font-weight: bold;
-      transition: 0.3s;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-      margin-top: 10px;
-    }
-    button:hover {
-      background: #ff69b4;
-      transform: scale(1.05);
-    }
+input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    border: 1px solid #9ca3af;
+    border-radius: 8px;
+    background: #f9fafb;
+    outline: none;
+    transition: all 0.3s;
+}
 
-    .toggle-link {
-      margin-top: 15px;
-      font-size: 13px;
-      color: #ff69b4;
-      cursor: pointer;
-      text-decoration: underline;
-      display: inline-block;
-    }
+input:focus {
+    border-color: #800020;
+    background: #fff;
+    box-shadow: 0 0 8px rgba(128,0,32,0.4);
+}
 
-    .error {
-      color: red;
-      margin: 10px 0;
-      font-weight: bold;
-    }
+button {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    background: #800020;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.3s;
+}
 
-    /* Transition effects */
-    .hidden {
-      opacity: 0;
-      transform: translateY(20px);
-      pointer-events: none;
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      transition: all 0.5s ease;
-    }
+button:hover {
+    background: #a83246;
+    transform: scale(1.05);
+}
 
-    .active {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: all;
-      position: relative;
-      transition: all 0.5s ease;
-    }
-  </style>
+.error {
+    color: red;
+    text-align: center;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.toggle-link {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #800020;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.toggle-link:hover {
+    text-decoration: underline;
+}
+</style>
 </head>
 <body>
-  <!-- Floating cats -->
-  <div class="cat" style="left:10%; animation-duration: 15s;">🐱</div>
-  <div class="cat" style="left:30%; animation-duration: 18s;">😺</div>
-  <div class="cat" style="left:50%; animation-duration: 12s;">😸</div>
-  <div class="cat" style="left:70%; animation-duration: 20s;">😹</div>
-  <div class="cat" style="left:85%; animation-duration: 14s;">😻</div>
 
-  <div class="login-box">
+<div class="form-wrapper">
     <!-- Admin Login -->
     <form id="adminForm" class="active" action="<?= site_url('/admin') ?>" method="POST">
-      <h2>🧑‍💼 Admin Login 🐾</h2>
-      <?php if (!empty($admin_error)) : ?>
-        <p class="error"><?= $admin_error ?></p>
-      <?php endif; ?>
-      <input type="text" name="username" placeholder="😺 Username" required>
-      <input type="password" name="password" placeholder="🔒 Password" required>
-      <button type="submit">✨ Login as Admin ✨</button>
-      <div class="toggle-link" onclick="toggleForm('student')">🐾 Switch to Student Login 🐾</div>
+        <h2>Admin Login</h2>
+        <?php if (!empty($admin_error)) : ?>
+            <p class="error"><?= $admin_error ?></p>
+        <?php endif; ?>
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+        <span class="toggle-link" onclick="toggleForm('student')">Switch to Student Login</span>
     </form>
 
     <!-- Student Login -->
     <form id="studentForm" class="hidden" action="<?= site_url('/user_login') ?>" method="POST">
-      <h2>🎓 Student Login 🐾</h2>
-      <?php if (!empty($user_error)) : ?>
-        <p class="error"><?= $user_error ?></p>
-      <?php endif; ?>
-      <input type="text" name="student_id" placeholder="🆔 Student ID" required>
-      <input type="email" name="email" placeholder="📧 Email" required>
-      <button type="submit">🐱 Login as Student 🐾</button>
-      <div class="toggle-link" onclick="toggleForm('admin')">🧑‍💼 Switch to Admin Login 🧑‍💼</div>
+        <h2>Student Login</h2>
+        <?php if (!empty($user_error)) : ?>
+            <p class="error"><?= $user_error ?></p>
+        <?php endif; ?>
+        <input type="text" name="student_id" placeholder="Student ID" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <button type="submit">Login</button>
+        <span class="toggle-link" onclick="toggleForm('admin')">Switch to Admin Login</span>
     </form>
-  </div>
+</div>
 
-  <script>
-    const adminForm = document.getElementById('adminForm');
-    const studentForm = document.getElementById('studentForm');
+<script>
+const adminForm = document.getElementById('adminForm');
+const studentForm = document.getElementById('studentForm');
 
-    function toggleForm(target) {
-      if (target === 'student') {
+function toggleForm(target) {
+    if (target === 'student') {
         adminForm.classList.remove('active');
         adminForm.classList.add('hidden');
         setTimeout(() => {
-          studentForm.classList.remove('hidden');
-          studentForm.classList.add('active');
-        }, 200);
-      } else {
+            studentForm.classList.remove('hidden');
+            studentForm.classList.add('active');
+        }, 300);
+    } else {
         studentForm.classList.remove('active');
         studentForm.classList.add('hidden');
         setTimeout(() => {
-          adminForm.classList.remove('hidden');
-          adminForm.classList.add('active');
-        }, 200);
-      }
+            adminForm.classList.remove('hidden');
+            adminForm.classList.add('active');
+        }, 300);
     }
-  </script>
+}
+</script>
+
 </body>
 </html>

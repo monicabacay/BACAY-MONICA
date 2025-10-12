@@ -1,78 +1,81 @@
+<?php
+// 🔒 Protect page: only logged in users can access
+if (!isset($_SESSION['user_id']) && !isset($_SESSION['admin_logged_in'])) {
+    header("Location: " . site_url('user_login'));
+    exit;
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Create Form with File Upload</title>
+<title>Create Form - Burgundy & Grey Theme</title>
 <style>
   body {
-    font-family: 'Comic Sans MS', cursive, sans-serif;
-    background-color: #fff8f0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #5a2a2a 0%, #3b1f1f 35%, #2c2c2c 70%, #1a1a1a 100%);
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
     overflow: hidden;
+    position: relative;
   }
 
-  .cat {
+  /* Glowing accents */
+  body::before, body::after {
+    content: "";
     position: absolute;
-    font-size: 40px;
-    opacity: 0.8;
-    animation: floatUp 15s linear infinite;
-    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(180px);
+    opacity: 0.25;
+    z-index: 0;
   }
 
-  @keyframes floatUp {
-    from {
-      transform: translateY(100vh) rotate(0deg);
-      opacity: 0.8;
-    }
-    to {
-      transform: translateY(-10vh) rotate(360deg);
-      opacity: 0;
-    }
+  body::before {
+    width: 500px;
+    height: 500px;
+    background: #800020; /* rich burgundy glow */
+    top: -150px;
+    left: -180px;
+  }
+
+  body::after {
+    width: 450px;
+    height: 450px;
+    background: #4b4b4b; /* grey glow */
+    bottom: -150px;
+    right: -180px;
   }
 
   form {
-    background-color: #fff0f5;
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
-    width: 350px;
+    background-color: rgba(255,255,255,0.97);
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 6px 28px rgba(0,0,0,0.25);
+    width: 360px;
     position: relative;
     z-index: 10;
-    animation: popIn 0.8s ease;
-  }
-
-  @keyframes popIn {
-    from { transform: scale(0.8); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
+    backdrop-filter: blur(10px);
   }
 
   h2 {
     text-align: center;
-    color: #ff69b4;
-    margin-bottom: 20px;
-    animation: bounce 1.5s infinite;
-  }
-
-  @keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-  }
-
-  .cat-row {
-    text-align: center;
-    font-size: 20px;
-    margin-bottom: 15px;
+    color: #800020;
+    margin-bottom: 25px;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 1px;
   }
 
   label {
     display: block;
-    margin-bottom: 5px;
-    color: #ff69b4;
+    margin-bottom: 6px;
+    color: #374151;
     font-weight: bold;
+    font-size: 14px;
   }
 
   input[type="text"],
@@ -80,114 +83,118 @@
   input[type="file"] {
     width: 100%;
     padding: 12px;
-    margin-bottom: 20px;
-    border: 2px solid #ffb6c1;
-    border-radius: 10px;
+    margin-bottom: 18px;
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
     outline: none;
+    background-color: #f9fafb;
     transition: 0.3s;
-    background-color: white;
+    font-size: 14px;
   }
 
   input[type="text"]:focus,
   input[type="email"]:focus,
   input[type="file"]:focus {
-    border-color: #ff69b4;
-    background-color: #ffe4e1;
-    box-shadow: 0 0 8px #ffb6c1;
+    border-color: #800020;
+    background-color: #ffffff;
+    box-shadow: 0 0 6px rgba(128,0,32,0.4);
   }
 
   input[type="submit"] {
     width: 100%;
     padding: 12px;
-    background-color: #ff69b4;
+    background: linear-gradient(90deg, #800020, #4b4b4b);
     border: none;
-    border-radius: 10px;
+    border-radius: 8px;
     color: white;
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
+    font-size: 15px;
   }
 
   input[type="submit"]:hover {
-    background-color: #ff1493;
-    transform: scale(1.05);
+    background: linear-gradient(90deg, #a83246, #2e2e2e);
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(128,0,32,0.4);
   }
 
-   .actions {
-    margin-top: 20px;
-    text-align: center;
+  .actions {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0 10px 0;
+    position: relative;
+    z-index: 10;
   }
 
   .back-link {
-    display: inline-block;
-    background-color: #ffe4e1;
-    color: #ff69b4;
-    font-weight: bold;
     text-decoration: none;
-    padding: 10px 18px;
-    border-radius: 20px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    background: linear-gradient(135deg, #e5e7eb, #d1d5db);
+    color: #800020;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: 2px solid #800020;
+    border-radius: 25px;
     transition: all 0.3s ease-in-out;
-    font-family: 'Comic Sans MS', cursive, sans-serif;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   }
 
   .back-link:hover {
-    background-color: #ffb6c1;
+    background: linear-gradient(135deg, #800020, #6b7280);
     color: white;
-    transform: scale(1.05) rotate(-2deg);
-    box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
   }
 
   .back-link:active {
     transform: scale(0.95);
   }
+
+  /* Error styling */
+  .errors {
+    color: red;
+    margin-bottom: 15px;
+  }
+  .errors ul {
+    margin: 0;
+    padding-left: 20px;
+  }
 </style>
 </head>
 <body>
 
-<!-- Floating cats background -->
-<div class="cat" style="left:10%; animation-duration: 12s;">🐱</div>
-<div class="cat" style="left:25%; animation-duration: 18s;">😺</div>
-<div class="cat" style="left:40%; animation-duration: 14s;">😸</div>
-<div class="cat" style="left:60%; animation-duration: 16s;">😹</div>
-<div class="cat" style="left:75%; animation-duration: 20s;">😻</div>
-<div class="cat" style="left:90%; animation-duration: 15s;">😽</div>
-
 <form action="<?=site_url('/create');?>" method="POST" enctype="multipart/form-data">
-  <h2>Add Student 🌸</h2>
+  <h2>Student Information</h2>
 
-  <div class="cat-row">🐱 😺 😸 😹 😻 😽</div>
-
-   <?php if (!empty($errors)): ?>
-    <div style="color:red;">
+  <?php if (!empty($errors)): ?>
+    <div class="errors">
         <ul>
             <?php foreach ($errors as $e): ?>
                 <li><?= htmlspecialchars($e) ?></li>
             <?php endforeach; ?>
         </ul>
     </div>
-<?php endif; ?>
- 
+  <?php endif; ?>
+
   <label for="first_name">First Name</label>
   <input type="text" id="first_name" name="first_name" placeholder="Your first name">
 
   <label for="last_name">Last Name</label>
   <input type="text" id="last_name" name="last_name" placeholder="Your last name">
 
-  <label for="emails">Email</label>
-  <input type="email" id="emails" name="emails" placeholder="you@example.com">
+  <label for="email">Email</label>
+  <input type="email" id="email" name="emails" placeholder="you@example.com">
 
   <label for="profile_pic">Upload File</label>
   <input type="file" id="profile_pic" name="profile_pic">
 
-  <input type="submit" value="Submit ✨">
+  <input type="submit" value="Submit">
 
-  <div class="cat-row">😻 😹 😸 😺 🐱</div>
-
-<div class="actions">
-  <a class="back-link" href="<?=site_url('get_all')?>">⬅️ 🐱 Back to Students</a>
-</div>
-
+  <div class="actions">
+    <a class="back-link" href="<?=site_url('get_all')?>">⬅ Back to Students</a>
+  </div>
 </form>
 
 </body>
