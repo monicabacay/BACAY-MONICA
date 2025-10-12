@@ -12,7 +12,7 @@ if (!isset($_SESSION['user_id']) && !isset($_SESSION['admin_logged_in'])) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cute Cat Table</title>
+  <title>🐾 ADMIN 🐾</title>
   <style>
     body {
       font-family: 'Comic Sans MS', cursive, sans-serif;
