@@ -1,13 +1,9 @@
-<?php
-// 🔒 Protect page: only for non-logged-in users
-?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login Portal 🐾</title>
+<title>Login Portal</title>
 <style>
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -21,7 +17,7 @@ body {
     overflow: hidden;
 }
 
-/* Background glows */
+/* Background glowing effects */
 body::before, body::after {
     content: "";
     position: absolute;
@@ -33,6 +29,7 @@ body::before, body::after {
 body::before { width: 500px; height: 500px; background: #800020; top: -60px; left: -120px; }
 body::after { width: 450px; height: 450px; background: #4b1c2f; bottom: -80px; right: -100px; }
 
+/* Form container */
 .form-wrapper {
     width: 100%;
     max-width: 420px;
@@ -48,6 +45,7 @@ body::after { width: 450px; height: 450px; background: #4b1c2f; bottom: -80px; r
     overflow: hidden;
 }
 
+/* Form transition */
 form {
     width: 100%;
     position: absolute;
@@ -56,8 +54,6 @@ form {
     display: flex;
     flex-direction: column;
     align-items: center;
-    opacity: 1;
-    transform: scale(1);
     transition: all 0.5s ease;
 }
 
@@ -75,7 +71,7 @@ form.active {
 }
 
 h2 {
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 700;
     color: #800020;
     margin-bottom: 25px;
@@ -85,7 +81,7 @@ h2 {
 input {
     width: 100%;
     padding: 14px 16px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     font-size: 16px;
     border: 1px solid #9ca3af;
     border-radius: 8px;
@@ -97,7 +93,7 @@ input {
 input:focus {
     border-color: #800020;
     background: #fff;
-    box-shadow: 0 0 8px rgba(128,0,32,0.4);
+    box-shadow: 0 0 8px rgba(128, 0, 32, 0.4);
 }
 
 button {
@@ -149,7 +145,7 @@ button:hover {
         <?php endif; ?>
         <input type="text" name="username" placeholder="Username" required>
         <input type="password" name="password" placeholder="Password" required>
-        <button type="submit">Login</button>
+        <button type="submit">Login as Admin</button>
         <span class="toggle-link" onclick="toggleForm('student')">Switch to Student Login</span>
     </form>
 
@@ -159,9 +155,12 @@ button:hover {
         <?php if (!empty($user_error)) : ?>
             <p class="error"><?= $user_error ?></p>
         <?php endif; ?>
-        <input type="text" name="student_id" placeholder="Student ID" required>
         <input type="email" name="email" placeholder="Email" required>
-        <button type="submit">Login</button>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Login as Student</button>
+        <p style="font-size:14px;">Don't have an account? 
+           <a href="register" style="color:#800020; text-decoration:underline;">Register here</a>
+        </p>
         <span class="toggle-link" onclick="toggleForm('admin')">Switch to Admin Login</span>
     </form>
 </div>

@@ -16,144 +16,143 @@ $errors  = $errors ?? [];
 <title>Update Profile</title>
 <style>
 body {
-    font-family: 'Poppins', sans-serif;
-    background: linear-gradient(135deg, #2c2c2c, #4b4b4b, #800020);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #2d2d2d, #4b4b4b);
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
     overflow: hidden;
-    position: relative;
 }
 
-/* Background abstract accents */
+/* Background glow */
 body::before, body::after {
     content: "";
     position: absolute;
     border-radius: 50%;
-    filter: blur(140px);
-    opacity: 0.4;
+    filter: blur(120px);
+    opacity: 0.55;
     z-index: 0;
 }
-body::before {
-    width: 420px;
-    height: 420px;
-    background: #800020;
-    top: -120px;
-    left: -100px;
-}
-body::after {
-    width: 380px;
-    height: 380px;
-    background: #4b4b4b;
-    bottom: -120px;
-    right: -80px;
-}
+body::before { width: 500px; height: 500px; background: #800020; top: -60px; left: -120px; }
+body::after { width: 450px; height: 450px; background: #4b1c2f; bottom: -80px; right: -100px; }
 
-/* Form styling */
 form {
-    background: #fff;
-    padding: 35px;
-    border-radius: 18px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
-    width: 360px;
+    background-color: #ffffff;
+    padding: 40px 35px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    width: 420px;
     position: relative;
     z-index: 10;
-    text-align: center;
-    border-top: 6px solid #800020;
+    animation: popIn 0.8s ease;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
 }
 
 h2 {
+    text-align: center;
     color: #800020;
     margin-bottom: 25px;
-    font-size: 1.8rem;
+    font-size: 26px;
     font-weight: 700;
 }
 
 label {
     display: block;
-    margin-bottom: 6px;
-    color: #444;
+    margin-bottom: 5px;
+    color: #800020;
     font-weight: 600;
-    text-align: left;
 }
 
 input[type="text"],
 input[type="email"],
-input[type="file"] {
+input[type="file"],
+input[type="password"] {
     width: 100%;
-    padding: 12px;
+    padding: 14px 16px;
     margin-bottom: 18px;
-    border: 2px solid #ccc;
-    border-radius: 10px;
+    font-size: 16px;
+    border: 1px solid #9ca3af;
+    border-radius: 8px;
+    background: #f9fafb;
     outline: none;
-    font-size: 0.95rem;
-    transition: 0.3s;
-    background: #f9f9f9;
+    transition: all 0.3s;
 }
 
-input[type="text"]:focus,
-input[type="email"]:focus,
-input[type="file"]:focus {
+input:focus {
     border-color: #800020;
-    background-color: #fdf2f6;
-    box-shadow: 0 0 6px rgba(128,0,32,0.4);
+    background: #fff;
+    box-shadow: 0 0 8px rgba(128, 0, 32, 0.4);
 }
 
 input[type="submit"] {
     width: 100%;
-    padding: 12px;
-    background: linear-gradient(to right, #800020, #4b4b4b);
+    padding: 14px;
+    background-color: #800020;
     border: none;
-    border-radius: 10px;
+    border-radius: 8px;
     color: white;
-    font-weight: bold;
-    font-size: 1rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: transform 0.2s ease, background 0.3s;
+    transition: 0.3s;
 }
 
 input[type="submit"]:hover {
-    background: linear-gradient(to right, #a83246, #2e2e2e);
+    background-color: #a83246;
     transform: scale(1.05);
-    box-shadow: 0 4px 12px rgba(128,0,32,0.4);
-}
-
-.actions {
-    display: flex;
-    justify-content: center;
-    margin: 20px 0 40px 0;
-    position: relative;
-    z-index: 10;
-}
-
-.back-link {
-    text-decoration: none;
-    background: #f4f4f4;
-    color: #800020;
-    font-size: 1rem;
-    font-weight: 600;
-    padding: 10px 20px;
-    border: 2px solid #800020;
-    border-radius: 25px;
-    transition: all 0.3s ease-in-out;
-}
-
-.back-link:hover {
-    background: #800020;
-    color: white;
-    transform: translateY(-2px) scale(1.05);
-    box-shadow: 0 4px 10px rgba(128,0,32,0.3);
-}
-
-.back-link:active {
-    transform: scale(0.95);
 }
 
 .error-list {
     color: red;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.actions {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.back-link {
+    display: inline-block;
+    background-color: #f9fafb;
+    color: #800020;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid #800020;
+    transition: all 0.3s ease-in-out;
+}
+
+.back-link:hover {
+    background-color: #800020;
+    color: white;
+    transform: scale(1.05);
+}
+
+.profile-preview {
+    text-align: center;
     margin-bottom: 15px;
-    text-align: left;
+}
+
+.profile-preview img {
+    border-radius: 50%;
+    border: 2px solid #800020;
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+}
+.profile-preview p {
+    color: #800020;
+    font-size: 14px;
+    margin-top: 5px;
 }
 </style>
 </head>
@@ -172,33 +171,32 @@ input[type="submit"]:hover {
     </div>
     <?php endif; ?>
 
-    <label for="id">ID</label>
-    <input type="text" id="id" value="<?= $student['id']; ?>" name="id" placeholder="Your ID">
-
     <label for="first_name">First Name</label>
-    <input type="text" id="first_name" name="first_name" value="<?= $student['first_name']; ?>" placeholder="Your first name">
+    <input type="text" name="first_name" id="first_name" value="<?= htmlspecialchars($student['first_name']); ?>" placeholder="First Name">
 
     <label for="last_name">Last Name</label>
-    <input type="text" id="last_name" name="last_name" value="<?= $student['last_name']; ?>" placeholder="Your last name">
+    <input type="text" name="last_name" id="last_name" value="<?= htmlspecialchars($student['last_name']); ?>" placeholder="Last Name">
 
     <label for="emails">Email</label>
-    <input type="email" id="emails" name="emails" value="<?= $student['emails']; ?>" placeholder="you@example.com">
+    <input type="email" name="emails" id="emails" value="<?= htmlspecialchars($student['emails']); ?>" placeholder="Email">
+
+    <label for="password">Password</label>
+    <input type="password" name="password" id="password" placeholder="Enter new password (leave blank to keep current)">
 
     <?php if (!empty($student['profile_pic'])): ?>
-    <div style="text-align:center; margin-bottom:15px;">
-        <img src="/upload/students/<?= $student['profile_pic']; ?>" 
-             alt="Current Profile" width="80" height="80" style="border-radius:50%; border:2px solid #800020;">
-        <p style="color:#800020; font-size:14px; margin-top:5px;">Current Profile Picture</p>
+    <div class="profile-preview">
+        <img src="/upload/students/<?= htmlspecialchars($student['profile_pic']); ?>" alt="Profile Picture">
+        <p>Current Profile Picture</p>
     </div>
     <?php endif; ?>
 
     <label for="profile_pic">Change Profile Picture</label>
-    <input type="file" id="profile_pic" name="profile_pic" accept="image/*">
+    <input type="file" name="profile_pic" id="profile_pic" accept="image/*">
 
-    <input type="submit" value="Update">
+    <input type="submit" value="Update Profile">
 
     <div class="actions">
-        <a class="back-link" href="<?= site_url('user_panel'); ?>">⬅ Back to My Profile</a>
+        <a class="back-link" href="<?= site_url('user_panel'); ?>">Back to My Profile</a>
     </div>
 </form>
 

@@ -1,144 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Register</title>
-  <style>
-    body {
-      font-family: 'Comic Sans MS', cursive, sans-serif;
-      background-color: #fff8f0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      overflow: hidden;
-      margin: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register Account</title>
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #2d2d2d, #4b4b4b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    overflow: hidden;
+}
 
-    /* Floating cat background */
-    .cat {
-      position: absolute;
-      font-size: 40px;
-      opacity: 0.8;
-      animation: floatUp 12s linear infinite;
-      pointer-events: none;
-    }
-    @keyframes floatUp {
-      from { transform: translateY(100vh) rotate(0deg); opacity: 0.7; }
-      to { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
-    }
+/* Background glow */
+body::before, body::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.55;
+    z-index: 0;
+}
+body::before { width: 500px; height: 500px; background: #800020; top: -60px; left: -120px; }
+body::after { width: 450px; height: 450px; background: #4b1c2f; bottom: -80px; right: -100px; }
 
-    /* Form container */
-    form {
-      background: #fff0f5;
-      padding: 30px;
-      border-radius: 15px;
-      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
-      width: 340px;
-      z-index: 10;
-      animation: fadeIn 1s ease-in-out;
-    }
-    h2 {
-      text-align: center;
-      color: #ff69b4;
-      margin-bottom: 15px;
-      text-shadow: 2px 2px #ffe4e1;
-    }
+form {
+    background-color: #ffffff;
+    padding: 40px 35px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    width: 400px;
+    position: relative;
+    z-index: 10;
+    animation: popIn 0.8s ease;
+}
 
-    label {
-      font-weight: bold;
-      color: #333;
-    }
-    input {
-      width: 100%;
-      padding: 12px;
-      margin: 10px 0;
-      border: 2px solid #ffb6c1;
-      border-radius: 30px;
-      font-size: 14px;
-      outline: none;
-      background-color: #fffafc;
-      box-shadow: 0 3px 6px rgba(255,182,193,0.3);
-      transition: 0.3s;
-    }
-    input:focus {
-      border-color: #ff69b4;
-      background-color: #ffe6f0;
-      box-shadow: 0 4px 10px rgba(255,105,180,0.4);
-    }
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
 
-    button {
-      width: 100%;
-      padding: 12px;
-      background: #ffb6c1;
-      color: white;
-      font-size: 16px;
-      font-weight: bold;
-      border: none;
-      border-radius: 30px;
-      cursor: pointer;
-      margin-top: 10px;
-      transition: 0.3s;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-    }
-    button:hover {
-      background: #ff69b4;
-      transform: scale(1.05) rotate(-2deg);
-      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
-    }
+h2 {
+    text-align: center;
+    color: #800020;
+    margin-bottom: 25px;
+    font-size: 26px;
+    font-weight: 700;
+}
 
-    .error {
-      color: red;
-      text-align: center;
-      margin-bottom: 10px;
-    }
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #800020;
+    font-weight: 600;
+}
 
-    p {
-      text-align: center;
-      margin-top: 15px;
-      font-size: 14px;
-    }
-    p a {
-      color: #ff69b4;
-      font-weight: bold;
-      text-decoration: none;
-    }
-    p a:hover {
-      text-decoration: underline;
-    }
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="file"] {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    font-size: 16px;
+    border: 1px solid #9ca3af;
+    border-radius: 8px;
+    background: #f9fafb;
+    outline: none;
+    transition: all 0.3s;
+}
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.9); }
-      to { opacity: 1; transform: scale(1); }
-    }
-  </style>
+input:focus {
+    border-color: #800020;
+    background: #fff;
+    box-shadow: 0 0 8px rgba(128, 0, 32, 0.4);
+}
+
+input[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background-color: #800020;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="submit"]:hover {
+    background-color: #a83246;
+    transform: scale(1.05);
+}
+
+.error {
+    color: red;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.actions {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.back-link {
+    display: inline-block;
+    background-color: #f9fafb;
+    color: #800020;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: 1px solid #800020;
+    transition: all 0.3s ease-in-out;
+}
+
+.back-link:hover {
+    background-color: #800020;
+    color: white;
+    transform: scale(1.05);
+}
+</style>
 </head>
 <body>
-  <!-- Floating cats -->
-  <div class="cat" style="left:15%; animation-duration: 15s;">🐱</div>
-  <div class="cat" style="left:35%; animation-duration: 18s;">😺</div>
-  <div class="cat" style="left:55%; animation-duration: 12s;">😻</div>
-  <div class="cat" style="left:75%; animation-duration: 20s;">😸</div>
 
-  <form method="POST" action="/index.php/register">
-    <h2>🐾 Register 🐾</h2>
+<form action="<?= site_url('/register'); ?>" method="POST" enctype="multipart/form-data">
+  <h2>Register Account</h2>
 
-    <?php if (!empty($error)): ?>
-      <p class="error"><?= $error ?></p>
-    <?php endif; ?>
+  <?php if (!empty($errors)): ?>
+    <div class="error">
+      <ul>
+        <?php foreach ($errors as $e): ?>
+          <li><?= htmlspecialchars($e) ?></li>
+        <?php endforeach; ?>
+      </ul>
+    </div>
+  <?php endif; ?>
 
-    <label>Username:</label>
-    <input type="text" name="username" placeholder="Enter username" required>
+  <label for="first_name">First Name</label>
+  <input type="text" id="first_name" name="first_name" placeholder="Your first name" required>
 
-    <label>Password:</label>
-    <input type="password" name="password" placeholder="Enter password" required>
+  <label for="last_name">Last Name</label>
+  <input type="text" id="last_name" name="last_name" placeholder="Your last name" required>
 
-    <label>Confirm Password:</label>
-    <input type="password" name="confirm_password" placeholder="Re-enter password" required>
+  <label for="emails">Email</label>
+  <input type="email" id="emails" name="emails" placeholder="you@example.com" required>
 
-    <button type="submit">✨ Register 🐱</button>
+  <label for="password">Password</label>
+  <input type="password" id="password" name="password" placeholder="Enter your password" required>
 
-    <p>Already have an account? <a href="/index.php/login">Login here 😺</a></p>
-  </form>
+  <label for="profile_pic">Profile Picture</label>
+  <input type="file" id="profile_pic" name="profile_pic">
+
+  <input type="submit" value="Register">
+
+  <div class="actions">
+    <a class="back-link" href="<?= site_url('user_login') ?>">Back to Login</a>
+  </div>
+</form>
+
 </body>
 </html>
