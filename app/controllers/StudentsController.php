@@ -206,44 +206,45 @@ public function search()
 {
     $keyword = $_GET['keyword'] ?? '';
 
-    // call StudentsModel instead of writing SQL here
+    // Call StudentsModel
     $results = $this->StudentsModel->searchStudents($keyword);
 
-    $catIcons = ["🐱", "😺", "😸", "😹", "😻"];
-    $i = 0;
     if (!empty($results)) {
         foreach ($results as $row) {
             echo '
-            <tr>
-                <td>';
-            // ✅ Profile picture check
+            <tr style="border-bottom:1px solid #ccc;">
+                <td style="text-align:center; padding:8px;">';
+            // Profile picture check
             if (!empty($row['profile_pic'])) {
                 echo '<img src="/upload/students/' . htmlspecialchars($row['profile_pic']) . '" 
-                          alt="Profile" width="60" height="60" style="border-radius:50%;">';
+                          alt="Profile" width="60" height="60" style="border-radius:50%; border:2px solid #800020;">';
             } else {
                 echo '<img src="/upload/default.png" 
-                          alt="No Profile" width="60" height="60" style="border-radius:50%;">';
+                          alt="No Profile" width="60" height="60" style="border-radius:50%; border:2px solid #800020;">';
             }
             echo '</td>
-                <td>' . htmlspecialchars($row['id']) . ' ' . $catIcons[$i % count($catIcons)] . '</td>
-                <td>' . htmlspecialchars($row['first_name']) . '</td>
-                <td>' . htmlspecialchars($row['last_name']) . '</td>
-                <td>' . htmlspecialchars($row['emails']) . '</td>
-                <td class="actions">
-                    <a href="' . site_url('/update/'.$row['id']) . '" class="btn update">✏️ Update</a>
+                <td style="padding:8px; color:#800020; font-weight:600;">' . htmlspecialchars($row['id']) . '</td>
+                <td style="padding:8px;">' . htmlspecialchars($row['first_name']) . '</td>
+                <td style="padding:8px;">' . htmlspecialchars($row['last_name']) . '</td>
+                <td style="padding:8px;">' . htmlspecialchars($row['emails']) . '</td>
+                <td class="actions" style="padding:8px; text-align:center;">
+                    <a href="' . site_url('/update/'.$row['id']) . '" 
+                       style="background-color:#800020; color:#fff; padding:6px 12px; border-radius:6px; text-decoration:none; margin-right:5px;">
+                       Update
+                    </a>
                     <a href="' . site_url('/delete/'.$row['id']) . '" 
-                       class="btn delete"
-                       onclick="return confirm(\'Are you sure you want to delete this record?\');">
-                       🗑️ Delete
+                       onclick="return confirm(\'Are you sure you want to delete this record?\');"
+                       style="background-color:#a83246; color:#fff; padding:6px 12px; border-radius:6px; text-decoration:none;">
+                       Delete
                     </a>
                 </td>
             </tr>';
-            $i++;
         }
     } else {
-        echo "<tr><td colspan='6' style='text-align:center;'>No results found</td></tr>";
+        echo "<tr><td colspan='6' style='text-align:center; padding:12px; color:#800020;'>No results found</td></tr>";
     }
 }
+
 
 
 /*public function login() {
