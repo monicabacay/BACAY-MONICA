@@ -11,7 +11,7 @@ if (!isset($_SESSION['user_id']) && !isset($_SESSION['admin_logged_in'])) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Create Form - Burgundy & Grey Theme</title>
+<title>Create Form</title>
 <style>
   body {
     font-family: Arial, sans-serif;
